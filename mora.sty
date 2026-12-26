@@ -1,0 +1,857 @@
+% Este paquete fue hecho por mi persona, Diego Alejandro Morazán Gómez. Termine de concretar las ideas bases y comandos esenciales el 25 de Agosto de 2025, recompila ciertos paquetes y estilos esenciales en mis proyectos.             %   
+
+%% reconocida de la MIT License. El texto en inglés prevalece sobre cualquier traducción.
+
+%% mora.sty
+%% -------------------------------------------------
+%% Paquete: mora.sty
+%% Autor: Diego Alejandro Morazán Gómez
+%% Fecha: 2025-08-25
+%%
+%% Copyright (c) 2025–2027 Diego Alejandro Morazán Gómez
+%%
+%% Permission is hereby granted, free of charge, to any person obtaining a copy
+%% of this software and associated documentation files (the "Software"), to deal
+%% in the Software without restriction, including without limitation the rights
+%% to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+%% copies of the Software, and to permit persons to whom the Software is
+%% furnished to do so, subject to the following conditions:
+%%
+%% The above copyright notice and this permission notice shall be included in all
+%% copies or substantial portions of the Software.
+%%
+%% THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+%% IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+%% FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+%% AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+%% LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+%% OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+%% SOFTWARE.
+%% -------------------------------------------------
+
+\ProvidesPackage{mora}[Diego Morazán]
+
+\newif\ifdarkstyle
+\newif\ifcasualstyle
+\newif\ifcvmstyle
+
+\DeclareOption{dark}{\darkstyletrue}
+\DeclareOption{casual}{\casualstyletrue}
+\DeclareOption{cvm}{\cvmstyletrue}
+\ProcessOptions\relax
+
+\RequirePackage[spanish,es-lcroman]{babel}
+\RequirePackage{geometry}
+\RequirePackage[T1]{fontenc}
+\RequirePackage[utf8]{inputenc}
+\RequirePackage{lmodern}
+\RequirePackage{etoolbox}
+\RequirePackage{microtype}
+
+%%%% Matemáticas %%%%
+\RequirePackage{amsmath}
+\RequirePackage{amssymb}
+\RequirePackage{amsthm}
+\RequirePackage{mathtools}
+\RequirePackage{derivative}
+\RequirePackage{amsfonts}
+\RequirePackage{cancel}
+\RequirePackage{xfrac}
+\RequirePackage{empheq}
+
+%%%% Entornos personalizados %%%%
+\PassOptionsToPackage{usenames,svgnames,dvipsnames,table,xcdraw}{xcolor}
+\RequirePackage{xcolor}
+\RequirePackage{thmtools}
+\RequirePackage{tcolorbox}
+\tcbuselibrary{skins}
+\tcbuselibrary{breakable}
+
+%%%% Personalización %%%%
+\RequirePackage[colorlinks]{hyperref}
+\RequirePackage[nameinlink]{cleveref}
+\RequirePackage{titlesec}
+\RequirePackage{tocloft}
+\RequirePackage{graphicx}
+\RequirePackage{titling}
+\RequirePackage{array}
+\RequirePackage{caption}
+\RequirePackage{etoc}
+
+%%%% Listas %%%%
+\RequirePackage{multirow}
+\RequirePackage{enumitem}
+
+%%%% Física %%%%
+\RequirePackage{physics}
+\RequirePackage{bm}
+
+%%%% Colores personalizados %%%%
+
+\definecolor{RojoCVM}{RGB}{210, 35, 30}
+\definecolor{VerdeCVM}{RGB}{104, 150, 33}
+\definecolor{AzulCVM}{RGB}{38, 109, 207}
+\definecolor{AmarilloCVM}{RGB}{249, 149, 0}
+\definecolor{AzulM}{RGB}{16, 87, 173}
+\definecolor{AmarilloM}{RGB}{224, 167, 20} 
+\definecolor{RojoM}{RGB}{212, 67, 19} 
+\definecolor{VerdeM}{RGB}{27, 130, 22} 
+\definecolor{AmatistaM}{RGB}{90, 43, 135} 
+\definecolor{RedViolet}{RGB}{199, 21, 133}
+\definecolor{darkazul}{RGB}{47, 108, 235}  
+\definecolor{darkrojo}{RGB}{224, 50, 9} 
+\definecolor{darkamarillo}{RGB}{204, 149, 6} 
+\definecolor{darkverde}{RGB}{31, 179, 5} 
+\definecolor{darkamatista}{RGB}{136, 28, 217} 
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%  casual style %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\ifcasualstyle
+
+%%%% Entornos personalizados %%%%
+
+\newenvironment{moral}{%
+	\begin{tcolorbox}[boxrule=0.4pt,colframe=VerdeCVM!70!black,sharp corners,
+		standard jigsaw,opacityback=0,left=10pt,right=10pt,top=3pt,bottom=3pt,
+		before skip=10pt,after skip=20pt]%
+		\bfseries\color{VerdeCVM!50!black}}%
+	{\end{tcolorbox}}
+
+\hypersetup{
+	linkcolor={AmatistaM!100!black},
+	citecolor={green!50!black},
+	urlcolor={AmatistaM!80!black},
+}
+
+\theoremstyle{definition}
+\declaretheoremstyle[
+headfont=\sffamily\bfseries\color{AzulM},
+headpunct={\\[3pt]},
+postheadspace={0pt},
+]{thmtheorem}
+
+
+\declaretheoremstyle[
+headfont=\sffamily\bfseries\color{RojoM},
+headpunct={\\[3pt]},
+postheadspace={0pt},
+]{thmexample}
+
+
+\declaretheoremstyle[
+headfont=\sffamily\bfseries\color{AmatistaM},
+headpunct={\hspace*{0.30cm}},
+postheadspace={0pt},
+]{thmproblem}
+
+\tcbset{
+	theorem box/.style={
+		enhanced,
+		arc=5pt,
+		outer arc=5.5pt,
+		colframe=AzulM,
+		colback=AzulM!10,
+		boxrule=1pt,
+		before skip=12pt,
+		after skip=14pt,
+		left=10pt,
+		right=10pt
+	},
+	remark box/.style={
+		boxrule=0pt,
+		frame hidden,
+		sharp corners,
+		enhanced,
+		borderline west={2pt}{0pt}{VerdeCVM},
+		before skip=8pt,
+		colback=VerdeCVM!10,
+		after skip=12pt,
+		breakable,
+		left=10pt,
+		right=10pt, 
+	},
+	example box/.style={
+		enhanced,
+        arc=5pt,
+		outer arc=5pt,
+		colback=RojoM!10,
+		boxrule=1pt,
+		before skip=12pt,
+		after skip=14pt,
+		breakable,
+		top=6pt,
+		bottom=8pt,
+		left=10pt,
+		right=10pt,
+		colframe=RojoM
+	},
+	ques box/.style={
+		boxrule=0pt,
+		frame hidden,
+		enhanced,
+		sharp corners,
+		before skip=8pt,
+		after skip=12pt,
+		borderline west={3pt}{0pt}{AmarilloCVM},
+		colback=AmarilloM!9,
+		breakable,
+		left=10pt,
+		right=10pt
+	}
+,
+	problem box/.style={
+		enhanced,
+		arc=5pt,
+		outer arc=5.5pt,
+		colframe=AmatistaM,
+		colback=AmatistaM!10,
+		boxrule=1pt,
+		before skip=12pt,
+		after skip=14pt,
+		left=10pt,
+		right=10pt
+	}
+, 
+    demo box/.style={
+    	boxrule=0pt,
+    	frame hidden,
+    	enhanced,
+    	sharp corners,
+    	before skip=8pt,
+    	after skip=12pt,
+    	borderline west={3pt}{0pt}{AmatistaM},
+    	colback=AmatistaM!10!,
+    	breakable,
+    	left=10pt,
+    	right=10pt,
+    }
+}
+
+\declaretheorem[style=thmtheorem,name=Teorema]{teorema}
+\tcolorboxenvironment{teorema}{theorem box}
+
+\declaretheorem[style=thmtheorem,name=Teoremas]{teoremas}
+\tcolorboxenvironment{teoremas}{theorem box}
+
+\declaretheorem[style=thmtheorem,name=Propiedades,numberwithin=section]{propi}
+\tcolorboxenvironment{propi}{theorem box}
+
+\declaretheorem[style=thmtheorem,name=Lema,numberwithin=section]{lema}
+\tcolorboxenvironment{lema}{theorem box}
+
+\declaretheorem[style=thmtheorem,name=Proposición,numberwithin=section]{proposición}
+\tcolorboxenvironment{proposición}{theorem box}
+
+\declaretheorem[style=thmtheorem,name=Corolario,numberwithin=section]{corolario}
+\tcolorboxenvironment{corolario}{theorem box}
+
+\declaretheorem[style=thmexample,name=Ejemplo,numberwithin=section]{ejemplo}
+\tcolorboxenvironment{ejemplo}{example box}
+
+\declaretheorem[style=thmproblem,name=Problema]{problema}
+\tcolorboxenvironment{problema}{problem box}
+
+\pretocmd{\section}{\setcounter{problema}{0}}{}{}
+
+\declaretheoremstyle[
+headfont=\bfseries\sffamily\color{VerdeCVM!80!black},
+bodyfont=\normalfont,
+headpunct={ --- },
+]{thmremark}
+
+\declaretheoremstyle[
+headfont=\bfseries\sffamily\color{VerdeCVM!80!black},
+bodyfont=\normalfont,
+headpunct={},
+]{thmremark*}
+
+\declaretheoremstyle[
+headfont=\bfseries,
+bodyfont=\normalfont\small
+]{thmques}
+
+\declaretheoremstyle[
+headfont=\sffamily\bfseries\color{AmatistaM},
+headpunct={\\[3pt]},
+postheadspace={0pt},
+bodyfont=\normalfont
+]{thmdemo}
+
+\declaretheorem[name=Pregunta,style=thmques,numberwithin=section]{pregunta}
+\tcolorboxenvironment{pregunta}{ques box}
+
+\declaretheorem[name=Ejercicio,style=thmques,numberwithin=section]{ejercicio}
+\tcolorboxenvironment{ejercicio}{ques box}
+
+\declaretheorem[name=Observación,style=thmremark,numberwithin=section]{observ}
+\tcolorboxenvironment{observ}{remark box}
+
+\declaretheorem[name=Observación,style=thmremark*,numberwithin=section]{observ*}
+\tcolorboxenvironment{observ*}{remark box}
+
+\declaretheorem[name=Paso,style=thmremark,numberwithin=section]{paso}
+\tcolorboxenvironment{paso}{remark box}
+\declaretheorem[name=Demostración,style=thmdemo,numberwithin=section]{demo}
+\tcolorboxenvironment{demo}{demo box}
+
+\declaretheorem[name=Manera,style=thmdemo]{mane}
+\tcolorboxenvironment{mane}{demo box}
+
+\declaretheoremstyle[
+headfont=\sff\bfseries,
+bodyfont=\normalfont\normalsize
+]{thmdefi}
+
+
+\declaretheorem[name=Afirmación,numberwithin=section]{claim}
+\declaretheorem[name=Definición, style=thmdefi]{definición}
+\declaretheorem[name=Dato,numberwithin=subsection]{dato}
+\declaretheorem[name=Abuso de Notación,numberwithin=section]{abuso}
+
+% --- problema independiente con subproblemas especiales ---
+\newtheorem{problem}{Problema}[section] 
+\renewcommand{\theproblem}{\thesection\Alph{problem}}
+ \newtheorem{sproblem}[problem]{Problema}
+ \newtheorem{dproblem}[problem]{Problema}
+ \renewcommand{\thesproblem}{\theproblem$^{\star}$} 
+\renewcommand{\thedproblem}{\theproblem$^{\dagger}$} 
+\newcommand{\listhack}{$\empty$\vspace{-2em}}
+
+\fi    
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% dark style  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\ifdarkstyle
+
+
+\tikzset{
+  every picture/.style={
+    draw=white,
+    text=white
+  }
+}
+
+
+  %% Entornos personalizados %%
+     \hypersetup{
+     	linkcolor={darkamatista!80!white!80!},
+     	citecolor={darkverde!50!white},
+     	urlcolor={darkazul},
+     }
+     
+     
+     \theoremstyle{definition}
+     \declaretheoremstyle[
+     headfont=\sffamily\bfseries\color{darkazul},
+     headpunct={\\[3pt]},
+     postheadspace={0pt},
+       bodyfont=\normalfont\color{white},
+     ]{thmtheorem}
+     
+     \declaretheoremstyle[
+     headfont=\sffamily\bfseries\color{darkrojo},
+     headpunct={\\[3pt]},
+     postheadspace={0pt},
+     bodyfont=\normalfont\color{white},
+     ]{thmexample}
+     
+     
+     \declaretheoremstyle[
+     headfont=\sff\bfseries\color{darkamatista!100!black!100!},
+     headpunct={\hspace*{0.30cm}},
+     postheadspace={0pt},
+     bodyfont=\normalfont\color{white},
+     ]{thmproblem}
+     
+     \tcbset{
+     	theorem box/.style={
+     		enhanced,
+     		arc=5pt,
+     		outer arc=5.5pt,
+     		colframe=darkazul,
+     		colback=darkazul!10!black!90!,
+     		boxrule=1pt,
+     		before skip=12pt,
+     		after skip=14pt,
+     		left=10pt,
+     		right=10pt
+     	},
+     	remark box/.style={
+     		boxrule=0pt,
+     		frame hidden,
+     		sharp corners,
+     		enhanced,
+     		borderline west={2pt}{0pt}{darkverde},
+     		before skip=8pt,
+     		colback=darkverde!10!black!90!,
+     		after skip=12pt,
+     		breakable,
+     		left=10pt,
+     		right=10pt, 
+     	},
+     	example box/.style={
+     		enhanced,
+     		arc=5pt,
+     		outer arc=5pt,
+     		colback=darkrojo!10!black!90!,
+     		boxrule=1pt,
+     		before skip=12pt,
+     		after skip=14pt,
+     		breakable,
+     		top=6pt,
+     		bottom=8pt,
+     		left=10pt,
+     		right=10pt,
+     		colframe=darkrojo
+     	},
+     	ques box/.style={
+     		boxrule=0pt,
+     		frame hidden,
+     		enhanced,
+     		sharp corners,
+     		before skip=8pt,
+     		after skip=12pt,
+     		borderline west={3pt}{0pt}{darkamarillo},
+     		colback=darkamarillo!10!black!95!,
+     		breakable,
+     		left=10pt,
+     		right=10pt,
+     	}
+     	,
+     	problem box/.style={
+     		enhanced,
+     		arc=5pt,
+     		outer arc=5.5pt,
+     		colframe=darkamatista,
+     		colback=darkamatista!10!black!95!,
+     		boxrule=1pt,
+     		before skip=12pt,
+     		after skip=14pt,
+     		left=10pt,
+     		right=10pt
+     	},
+     	demo box/.style={
+     		boxrule=0pt,
+     		frame hidden,
+     		enhanced,
+     		sharp corners,
+     		before skip=8pt,
+     		after skip=12pt,
+     		borderline west={3pt}{0pt}{darkamatista},
+     		colback=darkamatista!10!black!95!,
+     		breakable,
+     		left=10pt,
+     		right=10pt,
+     	}
+     }
+     
+     
+     \declaretheorem[style=thmtheorem,name=Teorema,numberwithin=section]{teorema}
+     \tcolorboxenvironment{teorema}{theorem box}
+     
+     \declaretheorem[style=thmtheorem,name=Propiedades,numberwithin=section]{propi}
+     \tcolorboxenvironment{propi}{theorem box}
+     
+     \declaretheorem[style=thmtheorem,name=Lema,numberwithin=section]{lema}
+     \tcolorboxenvironment{lema}{theorem box}
+     
+     \declaretheorem[style=thmtheorem,name=Proposición,numberwithin=section]{proposición}
+     \tcolorboxenvironment{proposición}{theorem box}
+     
+     \declaretheorem[style=thmtheorem,name=Corolario,numberwithin=section]{corolario}
+     \tcolorboxenvironment{corolario}{theorem box}
+     
+     \declaretheorem[style=thmexample,name=Ejemplo,numberwithin=section]{ejemplo}
+     \tcolorboxenvironment{ejemplo}{example box}
+     
+     \declaretheorem[style=thmproblem,name=Problema]{problema}
+     \tcolorboxenvironment{problema}{problem box}
+     
+     \pretocmd{\section}{\setcounter{problema}{0}}{}{}
+     
+     
+     \declaretheoremstyle[
+     headfont=\bfseries\sffamily\color{darkverde},
+     bodyfont=\normalfont\color{white},
+     headpunct={ --- },
+     ]{thmremark}
+     
+     \declaretheoremstyle[
+     headfont=\bfseries\sffamily\color{darkverde},
+     bodyfont=\normalfont\color{white},
+     headpunct={},
+     ]{thmremark*}
+     
+     \declaretheoremstyle[
+     headfont=\bfseries\color{darkamarillo},
+     bodyfont=\normalfont\color{white}
+     ]{thmques}
+     
+     \declaretheoremstyle[
+     headfont=\sffamily\bfseries\color{darkamatista},
+     headpunct={\\[3pt]},
+     postheadspace={0pt},
+     bodyfont=\normalfont\color{white}
+     ]{thmdemo}
+     
+     
+     \declaretheorem[name=Pregunta,style=thmques,numberwithin=section]{pregunta}
+     \tcolorboxenvironment{pregunta}{ques box}
+     
+     \declaretheorem[name=Ejercicio,style=thmques,numberwithin=section]{ejercicio}
+     \tcolorboxenvironment{ejercicio}{ques box}
+     
+     \declaretheorem[name=Observación,style=thmremark,numberwithin=section]{observ}
+     \tcolorboxenvironment{observ}{remark box}
+     
+     \declaretheorem[name=Observación,style=thmremark*,numberwithin=section]{observ*}
+     \tcolorboxenvironment{observ*}{remark box}
+     
+     \declaretheorem[name=Paso,style=thmremark,numberwithin=section]{paso}
+     \tcolorboxenvironment{paso}{remark box}
+     
+     \declaretheorem[name=Demostración,style=thmdemo,numberwithin=section]{demo}
+     \tcolorboxenvironment{demo}{demo box}
+     
+     \declaretheorem[name=Manera,style=thmdemo,numberwithin=section]{mane}
+     \tcolorboxenvironment{mane}{demo box}
+     
+     \declaretheorem[name=Afirmación,numberwithin=section]{claim}
+     \declaretheorem[name=Definición,numberwithin=section]{definición}
+     \declaretheorem[name=Dato,numberwithin=section]{dato}
+     \declaretheorem[name=Abuso de Notación,numberwithin=section]{abuso}
+     
+     % --- problema independiente con subproblemas especiales ---
+     \newtheorem{problem}{Problema}[section] 
+     \renewcommand{\theproblem}{\thesection\Alph{problem}}
+     \newtheorem{sproblem}[problem]{Problema}
+     \newtheorem{dproblem}[problem]{Problema}
+     \renewcommand{\thesproblem}{\theproblem$^{\star}$} 
+     \renewcommand{\thedproblem}{\theproblem$^{\dagger}$} 
+     \newcommand{\listhack}{$\empty$\vspace{-2em}}
+     
+\fi
+
+\ifcvmstyle
+
+\newenvironment{moral}{%
+	\begin{tcolorbox}[boxrule=0.4pt,colframe=VerdeCVM!70!black,sharp corners,
+		standard jigsaw,opacityback=0,left=10pt,right=10pt,top=3pt,bottom=3pt,
+		before skip=10pt,after skip=20pt]%
+		\bfseries\color{VerdeCVM!50!black}}%
+	{\end{tcolorbox}}
+
+\hypersetup{
+	linkcolor={black},
+	citecolor={VerdeCVM!60!black},
+	urlcolor={AzulCVM!80!black},
+}
+
+\theoremstyle{definition}
+\declaretheoremstyle[
+headfont=\sffamily\bfseries\color{AzulCVM},
+headpunct={\\[3pt]},
+postheadspace={0pt},
+]{thmtheorem}
+
+\declaretheoremstyle[
+headfont=\sffamily\bfseries\color{RojoCVM},
+headpunct={\\[3pt]},
+postheadspace={0pt},
+]{thmexample}
+
+\declaretheoremstyle[
+headfont=\sffamily\bfseries\color{AmarilloCVM!80!black},
+headpunct={\hspace*{0.30cm}},
+postheadspace={0pt},
+]{thmproblem}
+
+\tcbset{
+	theorem box/.style={
+		enhanced,
+		arc=5pt,
+		outer arc=5.5pt,
+		colframe=AzulCVM,
+		colback=AzulCVM!10,
+		boxrule=1pt,
+		before skip=12pt,
+		after skip=14pt,
+		left=10pt,
+		right=10pt
+	},
+	remark box/.style={
+		boxrule=0pt,
+		frame hidden,
+		sharp corners,
+		enhanced,
+		borderline west={2pt}{0pt}{VerdeCVM},
+		before skip=8pt,
+		colback=VerdeCVM!10,
+		after skip=12pt,
+		breakable,
+		left=10pt,
+		right=10pt,
+	},
+	example box/.style={
+		enhanced,
+		arc=5pt,
+		outer arc=5pt,
+		colback=RojoCVM!10,
+		boxrule=1pt,
+		before skip=12pt,
+		after skip=14pt,
+		breakable,
+		top=6pt,
+		bottom=8pt,
+		left=10pt,
+		right=10pt,
+		colframe=RojoCVM
+	},
+	ques box/.style={
+		boxrule=0pt,
+		frame hidden,
+		enhanced,
+		sharp corners,
+		before skip=8pt,
+		after skip=12pt,
+		borderline west={3pt}{0pt}{AmarilloCVM},
+		colback=AmarilloCVM!9,
+		breakable,
+		left=10pt,
+		right=10pt
+	},
+	problem box/.style={
+		enhanced,
+		arc=5pt,
+		outer arc=5.5pt,
+		colframe=AmarilloCVM!80!black,
+		colback=AmarilloCVM!10,
+		boxrule=1pt,
+		before skip=12pt,
+		after skip=14pt,
+		left=10pt,
+		right=10pt
+	},
+	demo box/.style={
+		boxrule=0pt,
+		frame hidden,
+		enhanced,
+		sharp corners,
+		before skip=8pt,
+		after skip=12pt,
+		borderline west={3pt}{0pt}{AmarilloCVM!80!black},
+		colback=AmarilloCVM!10,
+		breakable,
+		left=10pt,
+		right=10pt,
+	}
+}
+
+\declaretheorem[style=thmtheorem,name=Teorema]{teorema}
+\tcolorboxenvironment{teorema}{theorem box}
+
+\declaretheorem[style=thmtheorem,name=Teoremas]{teoremas}
+\tcolorboxenvironment{teoremas}{theorem box}
+
+\declaretheorem[style=thmtheorem,name=Propiedades,numberwithin=section]{propi}
+\tcolorboxenvironment{propi}{theorem box}
+
+\declaretheorem[style=thmtheorem,name=Lema,numberwithin=section]{lema}
+\tcolorboxenvironment{lema}{theorem box}
+
+\declaretheorem[style=thmtheorem,name=Proposición,numberwithin=section]{proposición}
+\tcolorboxenvironment{proposición}{theorem box}
+
+\declaretheorem[style=thmtheorem,name=Corolario,numberwithin=section]{corolario}
+\tcolorboxenvironment{corolario}{theorem box}
+
+\declaretheorem[style=thmexample,name=Ejemplo,numberwithin=section]{ejemplo}
+\tcolorboxenvironment{ejemplo}{example box}
+
+\declaretheorem[style=thmproblem,name=Problema]{problema}
+\tcolorboxenvironment{problema}{problem box}
+
+\pretocmd{\section}{\setcounter{problema}{0}}{}{}
+
+\declaretheoremstyle[
+headfont=\bfseries\sffamily\color{VerdeCVM!80!black},
+bodyfont=\normalfont,
+headpunct={ --- },
+]{thmremark}
+
+\declaretheoremstyle[
+headfont=\bfseries\sffamily\color{VerdeCVM!80!black},
+bodyfont=\normalfont,
+headpunct={},
+]{thmremark*}
+
+\declaretheoremstyle[
+headfont=\bfseries,
+bodyfont=\normalfont\small
+]{thmques}
+
+\declaretheoremstyle[
+headfont=\sffamily\bfseries\color{AmarilloCVM!80!black},
+headpunct={\\[3pt]},
+postheadspace={0pt},
+bodyfont=\normalfont
+]{thmdemo}
+
+\declaretheorem[name=Pregunta,style=thmques,numberwithin=section]{pregunta}
+\tcolorboxenvironment{pregunta}{ques box}
+
+\declaretheorem[name=Ejercicio,style=thmques,numberwithin=section]{ejercicio}
+\tcolorboxenvironment{ejercicio}{ques box}
+
+\declaretheorem[name=Observación,style=thmremark,numberwithin=section]{observ}
+\tcolorboxenvironment{observ}{remark box}
+
+\declaretheorem[name=Observación,style=thmremark*,numberwithin=section]{observ*}
+\tcolorboxenvironment{observ*}{remark box}
+
+\declaretheorem[name=Paso,style=thmremark,numberwithin=section]{paso}
+\tcolorboxenvironment{paso}{remark box}
+
+\declaretheorem[name=Demostración,style=thmdemo,numberwithin=section]{demo}
+\tcolorboxenvironment{demo}{demo box}
+
+\declaretheorem[name=Manera,style=thmdemo]{mane}
+\tcolorboxenvironment{mane}{demo box}
+
+\declaretheoremstyle[
+headfont=\sff\bfseries,
+bodyfont=\normalfont\normalsize
+]{thmdefi}
+
+\declaretheorem[name=Afirmación,numberwithin=section]{claim}
+\declaretheorem[name=Definición,style=thmdefi]{definición}
+\declaretheorem[name=Dato,numberwithin=subsection]{dato}
+\declaretheorem[name=Abuso de Notación,numberwithin=section]{abuso}
+
+\newtheorem{problem}{Problema}[section]
+\renewcommand{\theproblem}{\thesection\Alph{problem}}
+\newtheorem{sproblem}[problem]{Problema}
+\newtheorem{dproblem}[problem]{Problema}
+\renewcommand{\thesproblem}{\theproblem$^{\star}$}
+\renewcommand{\thedproblem}{\theproblem$^{\dagger}$}
+\newcommand{\listhack}{$\empty$\vspace{-2em}}
+
+\fi
+
+
+%%%% Atajos %%%%
+
+\newcommand{\dark}{\enabledarkmode}
+
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\RP}{\mathbb{R}^{+}}
+\newcommand{\RN}{\mathbb{R}^{-}}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\ZN}{\mathbb{Z}^{-}}
+\newcommand{\ZP}{\mathbb{Z}^{+}}
+\newcommand{\cycsum}{\sum_{\mathrm{cyc}}}
+\newcommand{\symsum}{\sum_{\mathrm{sym}}}
+\newcommand{\cycprod}{\prod_{\mathrm{cyc}}}
+\newcommand{\symprod}{\prod_{\mathrm{sym}}}
+\newcommand{\dg}{^\circ}
+\newcommand{\lv}{\lvert}
+\newcommand{\rv}{\rvert}
+\newcommand{\SolN}{\textbf{Solución: }}
+\newcommand{\SolNp}{\textbf{Solución. }}
+\newcommand{\Solit}{\textit{Solución: }}
+\newcommand{\Solitp}{\textit{Solución. }} 
+\newcommand{\rw}{\Rightarrow}
+\newcommand{\Rw}{\rightarrow}
+\newcommand{\Lrw}{\Longrightarrow}
+\newcommand{\lrw}{\longrightarrow}
+\newcommand{\hs}{\hspace{0.36em}}
+\newcommand{\lc}{\left(}
+\newcommand{\lcm}{\text{lcm}}
+\newcommand{\rc}{\right)}
+\newcommand{\eq}{\equiv} 
+\newcommand{\tri}{\triangle} 
+\newcommand{\an}{\angle} 
+\newcommand{\parl}{\parallel} 
+\newcommand{\bs}{\hfill \(\blacksquare\)}
+\newcommand{\llll}{\left[}
+\newcommand{\rl}{\right]}
+\newcommand{\geqs}{\geqslant}
+\newcommand{\leqs}{\leqslant}
+
+ %% letras griegas %%
+     \newcommand{\al}{\alpha}
+     \newcommand{\be}{\beta}
+     \newcommand{\g}{\gamma}
+     \newcommand{\ggm}{\Gamma}
+     \newcommand{\de}{\delta}
+     \newcommand{\dde}{\Delta}
+     \newcommand{\e}{\varepsilon}
+     \newcommand{\z}{\zeta}
+     \newcommand{\et}{\eta}
+     \newcommand{\te}{\theta}
+     \newcommand{\io}{\iota}
+     \newcommand{\ka}{\kappa}
+     \newcommand{\la}{\lambda}
+     \newcommand{\m}{\mu}
+     \newcommand{\n}{\nu}
+     \newcommand{\x}{\xi}
+     \newcommand{\p}{\pi}
+     \newcommand{\rh}{\rho}
+     \newcommand{\s}{\sigma}
+     \newcommand{\ssi}{\Sigma}
+     \newcommand{\ta}{\tau}
+     \newcommand{\up}{\upsilon}
+     \newcommand{\ph}{\phi}
+     \newcommand{\pph}{\Phi}
+     \newcommand{\ch}{\chi}
+     \newcommand{\cc}{\Chi}
+     \newcommand{\ps}{\psi}
+     \newcommand{\pps}{\Psi}
+     \newcommand{\om}{\omega}
+     \newcommand{\oo}{\Omega}
+     \newcommand{\vp}{\varphi}
+     \newcommand{\vs}{\varsigma}
+     \newcommand{\vk}{\varkappa}
+     
+   
+ \newcommand{\bf}{\bfseries}
+ \newcommand{\hbf}{\huge \bfseries}
+ \newcommand{\lbf}{\Large \bfseries}
+ \newcommand{\llbf}{\large \bfseries}
+ \newcommand{\sff}{\sffamily}
+ 
+
+%% Atajos para colores
+     \newcommand{\rojoc}{\color{RojoCVM}}
+     \newcommand{\verdec}{\color{VerdeCVM}}
+     \newcommand{\azulc}{\color{AzulCVM}}
+     \newcommand{\amarilloc}{\color{AmarilloCVM}}
+  
+  %% Medios
+     \newcommand{\azulmcolor}{\color{AzulM}}
+     \newcommand{\amarillomcolor}{\color{AmarilloM}}
+     \newcommand{\rojomcolor}{\color{RojoM}}
+     \newcommand{\verdemcolor}{\color{VerdeM}}
+     \newcommand{\amatistamcolor}{\color{AmatistaM}}
+     \newcommand{\redvioletcolor}{\color{RedViolet}}
+  
+  %% Dark
+     \newcommand{\darkazul}{\color{darkazul}}
+     \newcommand{\darkrojo}{\color{darkrojo}}
+     \newcommand{\darkamarillo}{\color{darkamarillo}}
+     \newcommand{\darkverde}{\color{darkverde}}
+     \newcommand{\darkamatista}{\color{darkamatista}}
+   
+%% Unidades
+	\newcommand{\kg}{\mathrm{kg}}
+	\newcommand{\se}{\mathrm{s}}
+	\newcommand{\me}{\mathrm{m}}
+	\newcommand{\ho}{\mathrm{h}}
+	\newcommand{\ke}{\mathrm{K}}
+	\newcommand{\new}{\mathrm{N}}
+	\newcommand{\ju}{\mathrm{J}}
+	\newcommand{\vo}{\mathrm{V}}
+	\newcommand{\rad}{\mathrm{rad}}
+	\newcommand{\di}{\mathrm{d}}
+	\newcommand{\minu}{\mathrm{min}}
