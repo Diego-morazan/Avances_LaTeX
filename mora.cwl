@@ -90,9 +90,6 @@
     \begin{abuso}
     \end{abuso}
 
-    \begin{problem}
-    \end{problem}
-
     \begin{problema}
     \end{problema}
 
